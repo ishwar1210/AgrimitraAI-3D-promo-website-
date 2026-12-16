@@ -1,0 +1,139 @@
+/* --s scales the whole button; 1 is the full-size design, the footer uses a smaller one */
+.store-buttons {
+  --s: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(18px * var(--s));
+  width: 100%;
+}
+
+/* Main Button */
+.store-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: calc(380px * var(--s));
+  max-width: 100%;
+  height: calc(120px * var(--s));
+
+  background: #ffffff;
+  border: 2px solid #bdbdbd;
+  border-radius: 100px;
+
+  color: #000000;
+  text-decoration: none;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    width 0.65s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover Collapse */
+.store-btn:hover {
+  width: calc(120px * var(--s));
+  border-color: #aaaaaa;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Logo */
+.store-logo {
+  position: absolute;
+  left: calc(76px * var(--s));
+  top: 50%;
+
+  width: calc(52px * var(--s));
+  height: calc(60px * var(--s));
+
+  transform: translateY(-50%);
+
+  transition:
+    left 0.65s cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 0.65s ease;
+
+  flex-shrink: 0;
+}
+
+/* Center Logo On Hover */
+.store-btn:hover .store-logo {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Text */
+.store-text {
+  position: absolute;
+  left: calc(135px * var(--s));
+  top: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  white-space: nowrap;
+  color: #000000;
+
+  transform: translateY(-50%);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.4s ease;
+}
+
+/* Subtitle */
+.store-subtitle {
+  font-family: Arial, sans-serif;
+  font-size: calc(19px * var(--s));
+  font-weight: 400;
+  line-height: 1.25;
+  color: #000000;
+}
+
+/* Main Text */
+.store-title {
+  font-family: Arial, sans-serif;
+  font-size: calc(34px * var(--s));
+  font-weight: 500;
+  letter-spacing: calc(-1.1px * var(--s));
+  line-height: 1.1;
+  color: #000000;
+}
+
+/* Hide Text On Hover */
+.store-btn:hover .store-text {
+  opacity: 0;
+  transform: translate(15px, -50%);
+}
+
+/* Click Animation */
+.store-btn:active {
+  transform: scale(0.94);
+}
+
+/* Keyboard Accessibility */
+.store-btn:focus-visible {
+  outline: 3px solid #555555;
+  outline-offset: 4px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 420px) {
+  .store-buttons {
+    --s: 0.85;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .store-btn,
+  .store-logo,
+  .store-text {
+    transition: none;
+  }
+}

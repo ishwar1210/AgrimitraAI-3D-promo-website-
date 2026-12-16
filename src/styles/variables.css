@@ -1,0 +1,30 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('../assets/fonts/space-grotesk.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+}
+
+:root {
+  --forest: #123d2c;
+  --forest-deep: #0a281c;
+  --green: #77b94c;
+  --gold: #e8c879;
+  --gold-deep: #7d5f18;
+  --cream: #f5f2e9;
+  --white: #ffffff;
+  --ink: #26392d;
+  --muted: #55635a;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --header-h: 72px;
+}
